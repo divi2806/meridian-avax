@@ -1,0 +1,654 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  background: #000;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.headline-font {
+  font-family: "Instrument Serif", serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bottom-blur-mask {
+  -webkit-mask-image: linear-gradient(to top, black 0%, rgba(0, 0, 0, 0.82) 22%, transparent 56%);
+  mask-image: linear-gradient(to top, black 0%, rgba(0, 0, 0, 0.82) 22%, transparent 56%);
+}
+
+.liquid-glass {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  transition:
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+@media (hover: hover) {
+  .liquid-glass:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  }
+}
+
+.liquid-glass:active {
+  transform: scale(0.96);
+}
+
+.liquid-glass:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.92),
+    0 0 0 5px rgba(0, 0, 0, 0.82),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes blurFadeUp {
+  from {
+    opacity: 0;
+    filter: blur(20px);
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes marketDrift {
+  from {
+    transform: translate3d(-2%, 0, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(2%, -1%, 0) scale(1.04);
+  }
+}
+
+@keyframes candlePulse {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translateY(-10px) scaleY(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes liveGreenTick {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+    filter: drop-shadow(0 0 0 rgba(168, 255, 62, 0));
+  }
+  42% {
+    transform: translateY(-5px) scaleY(1.06);
+    filter: drop-shadow(0 0 9px rgba(168, 255, 62, 0.38));
+  }
+  66% {
+    transform: translateY(-2px) scaleY(0.98);
+  }
+}
+
+@keyframes liveRedTick {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+    filter: drop-shadow(0 0 0 rgba(255, 81, 82, 0));
+  }
+  44% {
+    transform: translateY(5px) scaleY(1.06);
+    filter: drop-shadow(0 0 9px rgba(255, 81, 82, 0.36));
+  }
+  70% {
+    transform: translateY(2px) scaleY(0.98);
+  }
+}
+
+@keyframes chartTrace {
+  from {
+    stroke-dashoffset: 720;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pricePulse {
+  0%,
+  100% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chartTravel {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes intentFlipIn {
+  0% {
+    opacity: 0.24;
+    filter: blur(10px);
+    transform: rotateY(-82deg) translateX(46px) translateZ(-90px) scale(0.92);
+  }
+  48% {
+    opacity: 0.88;
+    filter: blur(1px);
+    transform: rotateY(10deg) translateX(-6px) translateZ(18px) scale(1.02);
+  }
+  72% {
+    transform: rotateY(-4deg) translateX(2px) translateZ(6px) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: rotateY(0deg) translateX(0) translateZ(0) scale(1);
+  }
+}
+
+@keyframes intentSheenSweep {
+  from {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  34% {
+    opacity: 0.55;
+  }
+  to {
+    transform: translateX(150%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-blur-fade-up {
+  opacity: 0;
+  animation: blurFadeUp 1s ease-out forwards;
+}
+
+.market-ribbon {
+  animation: marketDrift 18s ease-in-out infinite alternate;
+}
+
+.floating-chart {
+  overflow: visible;
+  filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.62));
+}
+
+.chart-click-zone {
+  cursor: pointer;
+}
+
+.chart-stage {
+  position: relative;
+  height: 100%;
+  width: min(1160px, 100%);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(4px) scale(1.02);
+}
+
+.chart-stage::before {
+  content: "";
+  position: absolute;
+  inset: 16% 4% 8%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 58% 50%, rgba(232, 65, 66, 0.2), transparent 62%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.market-card {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 150ms ease-out,
+    border-color 150ms ease-out,
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.market-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(232, 65, 66, 0.22), transparent 34%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 46%);
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .market-card:hover {
+    transform: translateY(-8px) scale(1.045);
+    border-color: rgba(255, 255, 255, 0.26);
+    background-color: rgba(255, 255, 255, 0.085);
+    box-shadow: 0 34px 92px rgba(0, 0, 0, 0.42), 0 0 34px rgba(232, 65, 66, 0.14);
+  }
+
+  .market-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.intent-carousel {
+  position: relative;
+  min-height: 420px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.intent-side-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 30;
+  display: flex;
+  height: 58px;
+  width: 58px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.16), transparent 38%),
+    rgba(16, 14, 14, 0.48);
+  color: white;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.38);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: translateY(-50%);
+  transition:
+    transform 150ms ease-out,
+    border-color 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+.intent-side-arrow--left {
+  left: max(16px, calc(50% - 560px));
+}
+
+.intent-side-arrow--right {
+  right: max(16px, calc(50% - 560px));
+}
+
+.intent-side-arrow:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.92),
+    0 0 0 6px rgba(0, 0, 0, 0.72),
+    0 20px 70px rgba(0, 0, 0, 0.38);
+}
+
+@media (hover: hover) {
+  .intent-side-arrow:hover {
+    border-color: rgba(255, 255, 255, 0.42);
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-50%) scale(1.08);
+  }
+}
+
+.intent-card {
+  --offset: 0;
+  --abs-offset: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  min-height: 360px;
+  width: min(500px, 78vw);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 34px;
+  border: 1px solid rgba(255, 255, 255, calc(0.24 - (var(--abs-offset) * 0.08)));
+  background:
+    radial-gradient(circle at 20% 12%, rgba(232, 65, 66, calc(0.3 - (var(--abs-offset) * 0.1))), transparent 34%),
+    linear-gradient(145deg, rgba(34, 28, 28, 0.92), rgba(10, 10, 11, 0.82));
+  padding: 34px;
+  text-align: left;
+  color: white;
+  box-shadow:
+    0 34px 100px rgba(0, 0, 0, calc(0.46 - (var(--abs-offset) * 0.08))),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  opacity: calc(1 - (var(--abs-offset) * 0.46));
+  transform:
+    translate3d(calc(-50% + (var(--offset) * 48%)), -50%, calc(var(--abs-offset) * -190px))
+    rotateY(calc(var(--offset) * -24deg))
+    scale(calc(1 - (var(--abs-offset) * 0.13)));
+  transition:
+    transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 220ms ease-out,
+    border-color 150ms ease-out,
+    background-color 150ms ease-out;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.intent-card__surface {
+  display: flex;
+  width: 100%;
+  min-height: 292px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.intent-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.18), transparent 34%, rgba(232, 65, 66, 0.1));
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.intent-card::before {
+  content: "";
+  position: absolute;
+  inset: -18% auto -18% -45%;
+  z-index: 2;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intent-card.is-active {
+  cursor: default;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.intent-card.is-active .intent-card__surface {
+  animation: intentFlipIn 720ms cubic-bezier(0.18, 0.92, 0.2, 1) both;
+}
+
+.intent-card.is-active::before {
+  animation: intentSheenSweep 760ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.intent-card:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.92),
+    0 0 0 6px rgba(0, 0, 0, 0.76),
+    0 34px 100px rgba(0, 0, 0, 0.46);
+}
+
+@media (hover: hover) {
+  .intent-card:hover::after {
+    opacity: 1;
+  }
+
+  .intent-card.is-active:hover {
+    transform:
+      translate3d(calc(-50% + (var(--offset) * 48%)), calc(-50% - 8px), calc(var(--abs-offset) * -190px))
+      rotateY(calc(var(--offset) * -24deg))
+      scale(calc(1.02 - (var(--abs-offset) * 0.09)));
+  }
+}
+
+.intent-card__number {
+  display: flex;
+  height: 58px;
+  width: 58px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #e84142;
+  font-weight: 800;
+  box-shadow: 0 16px 44px rgba(232, 65, 66, 0.34);
+}
+
+.intent-card__eyebrow {
+  margin-top: 34px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.intent-card__title {
+  margin-top: 12px;
+  font-size: clamp(38px, 5vw, 74px);
+  font-family: "Instrument Serif", serif;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.intent-card__copy {
+  margin-top: 18px;
+  max-width: 360px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+  transition: opacity 150ms ease-out;
+}
+
+.intent-card__detail {
+  margin-top: 20px;
+  max-width: 390px;
+  border-left: 2px solid rgba(232, 65, 66, 0.7);
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.5);
+  transition: opacity 150ms ease-out;
+}
+
+.intent-card:not(.is-active) .intent-card__copy,
+.intent-card:not(.is-active) .intent-card__detail {
+  opacity: 0.38;
+}
+
+.chart-line {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: chartTrace 2.4s ease-out 900ms forwards;
+}
+
+.chart-grid-line {
+  stroke: rgba(153, 169, 190, 0.22);
+  stroke-width: 0.65;
+}
+
+.chart-grid-line-vertical {
+  stroke: rgba(153, 169, 190, 0.16);
+}
+
+.candle {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transition:
+    transform 220ms ease-out,
+    opacity 220ms ease-out;
+}
+
+.live-candle {
+  animation-duration: 1.35s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.live-candle-green {
+  animation-name: liveGreenTick;
+}
+
+.live-candle-red {
+  animation-name: liveRedTick;
+}
+
+.price-line {
+  animation: pricePulse 2s ease-in-out infinite;
+}
+
+.scroll-reveal {
+  opacity: 1;
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    animation: revealUp 700ms ease-out forwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 32%;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 1024px) {
+  #terminal {
+    transform: scale(0.92);
+    transform-origin: center bottom;
+  }
+}
+
+@media (max-width: 767px) {
+  #terminal {
+    max-height: none;
+  }
+
+  .intent-side-arrow {
+    height: 46px;
+    width: 46px;
+  }
+
+  .intent-side-arrow--left {
+    left: 6px;
+  }
+
+  .intent-side-arrow--right {
+    right: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blur-fade-up {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms !important;
+  }
+
+  .market-ribbon {
+    animation: none;
+  }
+
+  .chart-line,
+  .candle,
+  .price-line,
+  .scroll-reveal,
+  .intent-card__surface,
+  .intent-card.is-active::before {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
+
+  .liquid-glass,
+  .liquid-glass:active {
+    transition: none;
+    transform: none;
+  }
+
+  .market-card,
+  .market-card::before,
+  .intent-card,
+  .intent-card::before,
+  .intent-card::after,
+  .intent-side-arrow {
+    transition: none;
+  }
+
+  .intent-card {
+    transform:
+      translate3d(calc(-50% + (var(--offset) * 48%)), -50%, calc(var(--abs-offset) * -190px))
+      rotateY(calc(var(--offset) * -24deg))
+      scale(calc(1 - (var(--abs-offset) * 0.09)));
+  }
+}
